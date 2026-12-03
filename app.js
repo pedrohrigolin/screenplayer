@@ -356,7 +356,23 @@ const showAlert = (icon, title, text) => {
 
     if( window.toastletNotify ) {
 
-        toastletNotify.notify(icon, text ? `${title}. ${text}` : title, { delay: 7000 });
+        const options = { 
+            duration: 7000,
+            customClass: `sp-toast`
+        };
+
+        if( icon === `info` ) {
+
+            options.position = { desktop: `top-middle` };
+
+        }
+        else if( icon === `error` ) {
+
+            options.titleText = `Erro!`;
+
+        }
+
+        toastletNotify.notify(icon, text ? `${title}. ${text}` : title, options);
 
         return;
 
@@ -377,7 +393,11 @@ const showToast = (title) => {
 
     if( window.toastletNotify ) {
 
-        toastletNotify.notify(`success`, title, { delay: 3000 });
+        toastletNotify.notify(`success`, title, {
+            duration: 3000,
+            titleText: `Sucesso!`,
+            customClass: `sp-toast`
+        });
 
         return;
 
